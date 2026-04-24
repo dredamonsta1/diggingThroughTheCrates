@@ -16,8 +16,7 @@
 /
 ├── index.html          # Main landing page
 ├── netlify.toml        # Netlify build + headers config
-├── public/
-│   └── _redirects      # Selective 301s to onStanBox.com
+├── _redirects          # Selective 301s to onStanBox.com (must be at root — publish dir is .)
 └── CLAUDE.md           # This file
 ```
 
@@ -60,7 +59,7 @@ Dark vinyl record culture. Editorial. Tactile. Not tech — music. Every section
 
 ## Redirect Logic
 
-Selective 301s live in `public/_redirects`. Paths that go directly to onStanBox:
+Selective 301s live in `_redirects` at the repo root (Netlify publish dir is `.`, so `_redirects` must be at root). Paths that go directly to onStanBox:
 
 ```
 /join     → https://onStanBox.com/signup
@@ -108,7 +107,7 @@ Blog post file naming: `blog/YYYY-MM-slug.html`
 Create `blog/YYYY-MM-your-slug.html` using the same design tokens and typography as `index.html`. Include a back link to `/#blog`.
 
 ### Add a new redirect to onStanBox
-Append a line to `public/_redirects`:
+Append a line to `_redirects` (at repo root):
 ```
 /new-path    https://onStanBox.com/destination    301
 ```
