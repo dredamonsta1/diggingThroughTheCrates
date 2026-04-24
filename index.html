@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>crates.fyi — Dig Deeper</title>
+  <meta name="description" content="The editorial home of onStanBox. Music culture. Stan culture. Real fan relationships. Stop streaming. Start stanning." />
+  <meta property="og:title" content="crates.fyi — Dig Deeper" />
+  <meta property="og:description" content="Every artist has a crate. The culture finally has a home." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://crates.fyi" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Newsreader:ital,wght@0,300;1,300;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --ink:         #0e0d0b;
+      --paper:       #f2ede6;
+      --vinyl:       #1a1714;
+      --groove:      #2e2a26;
+      --dust:        #7a7268;
+      --amber:       #c9892a;
+      --amber-light: #e8a83e;
+      --cream:       #ede7db;
+      --red:         #b83222;
+      --label-bg:    #d4c9b8;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-mono:    'DM Mono', 'Courier New', monospace;
+      --font-body:    'Newsreader', Georgia, serif;
+    }
+
+    /* ── RESET ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--vinyl);
+      color: var(--paper);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── UTILITY ────────────────────────────────────────────── */
+    .mono {
+      font-family: var(--font-mono);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .amber { color: var(--amber); }
+    .red   { color: var(--red); }
+
+    /* ── REVEAL ANIMATION ───────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── NAV ────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      background: rgba(26, 23, 20, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201, 137, 42, 0.12);
+    }
+    .nav-logo {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dust);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--paper); }
+    .nav-cta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--amber);
+      padding: 0.55rem 1.2rem;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--amber-light); }
+
+    /* ── HERO ───────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: var(--vinyl);
+      display: flex;
+      align-items: center;
+      padding: 0 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 137, 42, 0.07);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -5%;
+      right: -5%;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 137, 42, 0.05);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      padding-top: 6rem;
+    }
+    .hero-content {
+      max-width: 760px;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--amber);
+    }
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--paper);
+      margin-bottom: 1.75rem;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--amber);
+    }
+    .hero-sub {
+      font-family: var(--font-body);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      font-weight: 300;
+      color: var(--dust);
+      line-height: 1.7;
+      max-width: 540px;
+      margin-bottom: 2.75rem;
+    }
+    .hero-sub strong {
+      color: var(--paper);
+      font-weight: 300;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--amber);
+      padding: 0.9rem 2rem;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--amber-light); }
+    .btn-ghost {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--paper);
+      border-bottom: 1px solid rgba(242, 237, 230, 0.3);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover {
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+    .hero-stamp {
+      position: absolute;
+      right: 6%;
+      bottom: 12%;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: var(--groove);
+      border: 2px solid rgba(201, 137, 42, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      opacity: 0.85;
+    }
+    .hero-stamp-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--amber);
+      line-height: 1;
+    }
+    .hero-stamp-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dust);
+      margin-top: 0.3rem;
+    }
+
+    /* ── TICKER ─────────────────────────────────────────────── */
+    .ticker-wrap {
+      background: var(--amber);
+      overflow: hidden;
+      padding: 0.6rem 0;
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: inline-flex;
+      animation: ticker 30s linear infinite;
+    }
+    .ticker-track span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      padding: 0 2.5rem;
+    }
+    .ticker-track span::after {
+      content: '//';
+      margin-left: 2.5rem;
+      opacity: 0.4;
+    }
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION SHARED ─────────────────────────────────────── */
+    section {
+      padding: 7rem 2.5rem;
+    }
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--amber);
+    }
+    .section-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--paper);
+      margin-bottom: 1.25rem;
+    }
+    .section-headline em {
+      font-style: italic;
+      color: var(--amber);
+    }
+    .section-body {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--dust);
+      line-height: 1.7;
+      max-width: 580px;
+    }
+
+    /* ── MANIFESTO ──────────────────────────────────────────── */
+    .manifesto {
+      background: var(--ink);
+      border-top: 1px solid rgba(201, 137, 42, 0.12);
+      border-bottom: 1px solid rgba(201, 137, 42, 0.12);
+    }
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .manifesto-pull {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.3;
+      color: var(--paper);
+      border-left: 3px solid var(--amber);
+      padding-left: 1.75rem;
+    }
+    .manifesto-pull span { color: var(--amber); }
+    .manifesto-copy p {
+      font-size: 1.05rem;
+      color: var(--dust);
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+    }
+    .manifesto-copy p:last-child { margin-bottom: 0; }
+    .manifesto-copy strong { color: var(--paper); font-weight: 300; }
+
+    /* ── WHAT (FEATURES) ────────────────────────────────────── */
+    .what {
+      background: var(--vinyl);
+    }
+    .what-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 4rem;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: rgba(201, 137, 42, 0.1);
+    }
+    .feature-card {
+      background: var(--groove);
+      padding: 2.75rem 2.25rem;
+      position: relative;
+      transition: background 0.25s;
+    }
+    .feature-card:hover { background: #353129; }
+    .feature-num {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.14em;
+      color: var(--amber);
+      opacity: 0.6;
+      margin-bottom: 1.5rem;
+    }
+    .feature-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--paper);
+      line-height: 1.25;
+      margin-bottom: 0.85rem;
+    }
+    .feature-title em { font-style: italic; color: var(--amber); }
+    .feature-body {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--dust);
+      line-height: 1.7;
+    }
+    .feature-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--amber);
+      transition: width 0.35s ease;
+    }
+    .feature-card:hover::after { width: 100%; }
+
+    /* ── STAT BAND ──────────────────────────────────────────── */
+    .stat-band {
+      background: var(--groove);
+      padding: 4rem 2.5rem;
+      border-top: 1px solid rgba(201, 137, 42, 0.12);
+      border-bottom: 1px solid rgba(201, 137, 42, 0.12);
+    }
+    .stat-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900;
+      color: var(--amber);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dust);
+    }
+
+    /* ── BLOG ───────────────────────────────────────────────── */
+    .blog {
+      background: var(--ink);
+    }
+    .blog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3.5rem;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .blog-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 2px;
+      background: rgba(122, 114, 104, 0.15);
+    }
+    .blog-card {
+      background: var(--vinyl);
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.25s;
+      cursor: pointer;
+    }
+    .blog-card:hover { background: #201d1a; }
+    .blog-card.featured {
+      padding: 2.75rem;
+    }
+    .blog-pillar {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1rem;
+    }
+    .blog-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--paper);
+      line-height: 1.25;
+      margin-bottom: 0.85rem;
+      flex: 1;
+    }
+    .blog-card.featured .blog-title {
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+    }
+    .blog-card:not(.featured) .blog-title {
+      font-size: 1.1rem;
+    }
+    .blog-excerpt {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--dust);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+    .blog-meta {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dust);
+      opacity: 0.6;
+      margin-top: auto;
+    }
+    .blog-read-more {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-top: 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: gap 0.2s;
+    }
+    .blog-card:hover .blog-read-more { gap: 0.85rem; }
+    .blog-read-more::after { content: '→'; }
+
+    /* ── CTA BAND ───────────────────────────────────────────── */
+    .cta-band {
+      background: var(--amber);
+      padding: 5.5rem 2.5rem;
+      text-align: center;
+    }
+    .cta-band .section-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .cta-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+      opacity: 0.6;
+      margin-bottom: 1.25rem;
+    }
+    .cta-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 900;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .cta-sub {
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--ink);
+      opacity: 0.7;
+      max-width: 460px;
+      margin-bottom: 2.5rem;
+      line-height: 1.65;
+    }
+    .btn-dark {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--paper);
+      background: var(--ink);
+      padding: 0.9rem 2.25rem;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+    .btn-dark:hover { background: var(--vinyl); }
+
+    /* ── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      padding: 3.5rem 2.5rem;
+      border-top: 1px solid rgba(201, 137, 42, 0.12);
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .footer-brand {
+      max-width: 280px;
+    }
+    .footer-logo {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.75rem;
+    }
+    .footer-tagline {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--dust);
+      line-height: 1.6;
+      font-style: italic;
+    }
+    .footer-links-group {
+      display: flex;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+    .footer-col-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1rem;
+    }
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .footer-col ul a {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dust);
+      transition: color 0.2s;
+    }
+    .footer-col ul a:hover { color: var(--paper); }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 2.5rem auto 0;
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(122, 114, 104, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--dust);
+      opacity: 0.5;
+    }
+    .footer-copy a {
+      color: var(--dust);
+      opacity: 1;
+      transition: color 0.2s;
+    }
+    .footer-copy a:hover { color: var(--amber); }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 5rem 1.5rem; }
+
+      .hero { padding: 0 1.5rem; }
+      .hero-stamp { display: none; }
+
+      .manifesto-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+
+      .features-grid { grid-template-columns: 1fr 1fr; }
+
+      .stat-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+
+      .blog-grid { grid-template-columns: 1fr; }
+
+      .footer-inner { flex-direction: column; }
+      .footer-links-group { gap: 2.5rem; }
+    }
+
+    @media (max-width: 600px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="/" class="nav-logo">crates.fyi</a>
+    <ul class="nav-links">
+      <li><a href="#what">Platform</a></li>
+      <li><a href="#blog">Editorial</a></li>
+      <li><a href="https://onStanBox.com" target="_blank" rel="noopener">onStanBox</a></li>
+    </ul>
+    <a href="/join" class="nav-cta">Join the Crate</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <p class="hero-eyebrow">onStanBox — The Platform for Real Fans</p>
+        <h1 class="hero-headline">
+          Every artist<br />
+          has a <em>crate.</em>
+        </h1>
+        <p class="hero-sub">
+          The streams don't remember you. The algorithm doesn't care.
+          <strong>Real fandom built careers before playlists existed</strong> — and it'll outlast them.
+          This is where the culture comes to dig.
+        </p>
+        <div class="hero-actions">
+          <a href="/join" class="btn-primary">Start Stanning</a>
+          <a href="#what" class="btn-ghost">See the Platform</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stamp">
+      <span class="hero-stamp-num">122k+</span>
+      <span class="hero-stamp-label">Artists in<br />the Database</span>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Stop Streaming</span>
+      <span>Start Stanning</span>
+      <span>Dig Deeper</span>
+      <span>Every Artist Has a Crate</span>
+      <span>The Culture Has a Home</span>
+      <span>Real Fans. Real Relationships</span>
+      <span>Stop Streaming</span>
+      <span>Start Stanning</span>
+      <span>Dig Deeper</span>
+      <span>Every Artist Has a Crate</span>
+      <span>The Culture Has a Home</span>
+      <span>Real Fans. Real Relationships</span>
+    </div>
+  </div>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto" id="manifesto">
+    <div class="section-inner">
+      <div class="manifesto-grid">
+        <div>
+          <p class="manifesto-pull">
+            "The fans who showed up in the rain, who bought the merch before anyone knew the name — <span>they built everything.</span>"
+          </p>
+        </div>
+        <div class="manifesto-copy reveal">
+          <p>
+            Streaming killed the relationship. Not the music — the <strong>relationship.</strong>
+            Before playlists, fans had to dig. They had to find you, believe in you, tell people about you.
+            That fandom was a contract. Artists knew it. Labels knew it. Everyone knew it.
+          </p>
+          <p>
+            Then the streams came and turned fans into monthly listeners.
+            Anonymous. Replaceable. A number in a dashboard.
+          </p>
+          <p>
+            <strong>onStanBox is built to reverse that.</strong> A platform where the fan relationship
+            is the product — not the byproduct. Where stanning means something again.
+            Where artists have a crate, and fans can dig through it.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT (FEATURES) -->
+  <section class="what" id="what">
+    <div class="section-inner">
+      <div class="what-header">
+        <div>
+          <p class="section-label">The Platform</p>
+          <h2 class="section-headline">Built for the <em>obsessives.</em></h2>
+        </div>
+        <p class="section-body">onStanBox gives artists the tools to build real fan communities — and fans the depth to actually know the artists they love.</p>
+      </div>
+
+      <div class="features-grid">
+
+        <div class="feature-card reveal">
+          <p class="feature-num">01 —</p>
+          <h3 class="feature-title">Artist <em>Crates</em></h3>
+          <p class="feature-body">
+            Every artist gets a crate — a deep, curated archive of their work, influences, unreleased material, and history.
+            Not a profile. A world. Fans dig through it at their own pace.
+          </p>
+        </div>
+
+        <div class="feature-card reveal">
+          <p class="feature-num">02 —</p>
+          <h3 class="feature-title">Stan <em>Tiers</em></h3>
+          <p class="feature-body">
+            Real fandom has levels. onStanBox lets artists build tiered communities with exclusive access, early drops,
+            and direct lines — the kind of relationship that used to happen at the venue merch table.
+          </p>
+        </div>
+
+        <div class="feature-card reveal">
+          <p class="feature-num">03 —</p>
+          <h3 class="feature-title">The <em>Dig</em></h3>
+          <p class="feature-body">
+            A discovery engine built on taste, not trends. Find artists through the music you already love —
+            by influence, era, scene, and sub-genre. Like crate digging, but without the dusty record store.
+          </p>
+        </div>
+
+        <div class="feature-card reveal">
+          <p class="feature-num">04 —</p>
+          <h3 class="feature-title"><em>Direct</em> Revenue</h3>
+          <p class="feature-body">
+            No label cut. No platform skim beyond what keeps the lights on. Artists earn directly from the fans
+            who actually care — through memberships, drops, commissions, and more.
+          </p>
+        </div>
+
+        <div class="feature-card reveal">
+          <p class="feature-num">05 —</p>
+          <h3 class="feature-title">Fan <em>Provenance</em></h3>
+          <p class="feature-body">
+            Track your history with an artist. When you found them, what you supported, what came next.
+            Being an early fan should mean something. Here, it does.
+          </p>
+        </div>
+
+        <div class="feature-card reveal">
+          <p class="feature-num">06 —</p>
+          <h3 class="feature-title">122k+ Artist <em>Database</em></h3>
+          <p class="feature-body">
+            The deepest artist catalog on any fan platform. From underground legends to emerging artists
+            no algorithm has touched yet. The crate goes deep.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- STAT BAND -->
+  <div class="stat-band">
+    <div class="stat-grid">
+      <div class="reveal">
+        <p class="stat-num">122k+</p>
+        <p class="stat-label">Artists in the Database</p>
+      </div>
+      <div class="reveal">
+        <p class="stat-num">0</p>
+        <p class="stat-label">Algorithms Deciding Your Feed</p>
+      </div>
+      <div class="reveal">
+        <p class="stat-num">100%</p>
+        <p class="stat-label">Fan-Driven Discovery</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOG -->
+  <section class="blog" id="blog">
+    <div class="section-inner">
+      <div class="blog-header">
+        <div>
+          <p class="section-label">Editorial</p>
+          <h2 class="section-headline">From the <em>crates.</em></h2>
+        </div>
+        <a href="/blog" class="btn-ghost">All Posts</a>
+      </div>
+
+      <div class="blog-grid">
+
+        <article class="blog-card featured reveal">
+          <p class="blog-pillar">Stan Culture</p>
+          <h3 class="blog-title">How the BeyHive Changed What It Means to Be a Fan — and Why the Industry Still Hasn't Caught Up</h3>
+          <p class="blog-excerpt">
+            Before parasocial became a buzzword, stans were already building infrastructure.
+            Coordinated streams, charity drives, protective PR machines.
+            The BeyHive didn't invent stan culture — but they industrialized it. Here's what the music business missed.
+          </p>
+          <span class="blog-read-more">Read</span>
+          <p class="blog-meta">Stan Culture &nbsp;·&nbsp; Apr 2026</p>
+        </article>
+
+        <article class="blog-card reveal">
+          <p class="blog-pillar">Platform Build Log</p>
+          <h3 class="blog-title">Why We Built the Crate Model Instead of Another Feed</h3>
+          <p class="blog-excerpt">
+            Every platform defaults to a feed. We didn't. Here's the thinking behind the artist crate — and why depth beats recency.
+          </p>
+          <span class="blog-read-more">Read</span>
+          <p class="blog-meta">Build Log &nbsp;·&nbsp; Mar 2026</p>
+        </article>
+
+        <article class="blog-card reveal">
+          <p class="blog-pillar">Music History</p>
+          <h3 class="blog-title">The Grateful Dead Invented Fan Relationship Management in 1972</h3>
+          <p class="blog-excerpt">
+            Tapers. Mailing lists. The Wall of Sound. Long before CRM software, the Dead were running the most sophisticated fan operation in music.
+          </p>
+          <span class="blog-read-more">Read</span>
+          <p class="blog-meta">Music History &nbsp;·&nbsp; Feb 2026</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <div class="cta-band">
+    <div class="section-inner">
+      <p class="cta-eyebrow">onStanBox — Now Open</p>
+      <h2 class="cta-headline">The culture finally<br />has a home.</h2>
+      <p class="cta-sub">Join the platform where fandom is the product. Find your artists. Dig through their crates. Stan for real.</p>
+      <a href="/join" class="btn-dark">Join onStanBox</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-logo">crates.fyi</p>
+        <p class="footer-tagline">"Every artist has a crate.<br />Dig deeper."</p>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-col">
+          <p class="footer-col-label">Platform</p>
+          <ul>
+            <li><a href="https://onStanBox.com" target="_blank" rel="noopener">onStanBox</a></li>
+            <li><a href="/join">Join</a></li>
+            <li><a href="/beta">Beta Access</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-label">Editorial</p>
+          <ul>
+            <li><a href="#blog">Latest Posts</a></li>
+            <li><a href="/blog">All Articles</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-label">Site</p>
+          <ul>
+            <li><a href="#manifesto">Manifesto</a></li>
+            <li><a href="#what">Platform</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 crates.fyi &mdash; Editorial home of <a href="https://onStanBox.com" target="_blank" rel="noopener">onStanBox.com</a></p>
+      <p class="footer-copy">Stop streaming. Start stanning.</p>
+    </div>
+  </footer>
+
+  <!-- SCROLL REVEAL -->
+  <script>
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
+
+</body>
+</html>
